@@ -1,0 +1,103 @@
+ mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database soal_c;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use soal_c;
+Database changed
+MariaDB [soal_c]> create table siswa(
+    -> id_siswa int primary key,
+    -> nama varchar(35),
+    -> id_kelas int);
+Query OK, 0 rows affected (0.020 sec)
+
+MariaDB [soal_c]> create table kelas(
+    -> id_kelas int primary key,
+    -> nama_kelas varchar(35));
+Query OK, 0 rows affected (0.018 sec)
+
+MariaDB [soal_c]> insert into siswa values
+    -> (1, 'Andi', 1),
+    -> (2, 'Budi', 1),
+    -> (3, 'Citra', 2),
+    -> (4, 'Dewi',null);
+Query OK, 4 rows affected (0.004 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [soal_c]> insert into kelas values
+    -> (1, 'X RPL 1'),
+    -> (2, 'X RPL 2'),
+    -> (3, 'XI RPL 1');
+Query OK, 3 rows affected (0.010 sec)
+
+
+MariaDB [soal_c]> select * from siswa;
++----------+-------+----------+
+| id_siswa | nama  | id_kelas |
++----------+-------+----------+
+|        1 | Andi  |        1 |
+|        2 | Budi  |        1 |
+|        3 | Citra |        2 |
+|        4 | Dewi  |     NULL |
++----------+-------+----------+
+4 rows in set (0.001 sec)
+
+MariaDB [soal_c]> select * from kelas;
++----------+------------+
+| id_kelas | nama_kelas |
++----------+------------+
+|        1 | X RPL 1    |
+|        2 | X RPL 2    |
+|        3 | XI RPL 1   |
++----------+------------+
+3 rows in set (0.001 sec)
+
+JAWABAN SOAL:
+
+MariaDB [soal_c]> select siswa.nama, kelas.nama_kelas
+    -> from siswa
+    -> inner join kelas
+    -> on siswa.id_kelas = kelas.id_kelas;
++-------+------------+
+| nama  | nama_kelas |
++-------+------------+
+| Andi  | X RPL 1    |
+| Budi  | X RPL 1    |
+| Citra | X RPL 2    |
++-------+------------+
+3 rows in set (0.008 sec)
+
+MariaDB [soal_c]> select siswa.nama, kelas.nama_kelas
+    -> from siswa
+    -> left join kelas
+    -> on siswa.id_kelas = kelas.id_kelas;
++-------+------------+
+| nama  | nama_kelas |
++-------+------------+
+| Andi  | X RPL 1    |
+| Budi  | X RPL 1    |
+| Citra | X RPL 2    |
+| Dewi  | NULL       |
++-------+------------+
+4 rows in set (0.008 sec)
+
+MariaDB [soal_c]> select siswa.nama, kelas.nama_kelas
+    -> from siswa
+    -> right join kelas
+    -> on siswa.id_kelas = kelas.id_kelas;
++-------+------------+
+| nama  | nama_kelas |
++-------+------------+
+| Andi  | X RPL 1    |
+| Budi  | X RPL 1    |
+| Citra | X RPL 2    |
+| NULL  | XI RPL 1   |
++-------+------------+
+4 rows in set (0.001 sec)
